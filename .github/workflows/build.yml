@@ -38,5 +38,6 @@ jobs:
           }
           X
       - run: gradle :app:assembleDebug
+      - run: mv app/build/outputs/apk/debug/app-debug.apk Aurex.apk
       - uses: actions/upload-artifact@v4
-        with: { name: Aurex-APK, path: app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: Aurex-APK, path: Aurex.apk }
