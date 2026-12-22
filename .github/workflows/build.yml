@@ -15,6 +15,7 @@ jobs:
           cp MainActivity*.java app/src/main/java/com/aurex/app/MainActivity.java
           cp AndroidManifest*.xml app/src/main/AndroidManifest.xml
           cp index*.html app/src/main/assets/index.html
+          cp aurex*.jks app/aurex.jks
           cat > settings.gradle <<'X'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -25,7 +26,9 @@ jobs:
           android {
             namespace 'com.aurex.app'
             compileSdk 34
-            defaultConfig { applicationId 'com.aurex.app'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+            defaultConfig { applicationId 'com.aurex.app'; minSdk 24; targetSdk 34; versionCode ${{ github.run_number }}; versionName '1.0' }
+            signingConfigs { tetap { storeFile file('aurex.jks'); storePassword 'd2501c5f0d5f3e5ffb5fbe6f'; keyAlias 'aurex'; keyPassword 'd2501c5f0d5f3e5ffb5fbe6f' } }
+            buildTypes { debug { signingConfig signingConfigs.tetap } }
           }
           X
       - run: gradle :app:assembleDebug
